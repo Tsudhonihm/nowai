@@ -50,7 +50,48 @@
     .desc { line-height: 1.6; color: #d1d5db; font-size: 0.95rem; }
     .footer { margin-top: 24px; font-size: 0.85rem; color: #6b7280; }
     a { color: #60a5fa; text-decoration: none; }
-  </style>
+  
+
+.studio-badge {
+  position: fixed;
+  bottom: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  opacity: 0.35;
+  transition: opacity 0.25s ease;
+  z-index: 9999;
+  user-select: none;
+  cursor: default;
+}
+.studio-badge:hover {
+  opacity: 0.85;
+}
+.studio-badge img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+.studio-badge span {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+  max-width: 0;
+  opacity: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: max-width 0.3s ease, opacity 0.25s ease;
+}
+.studio-badge:hover span {
+  max-width: 120px;
+  opacity: 1;
+}
+</style>
 </head>
 <body>
   <div class="card">
@@ -80,5 +121,9 @@
         });
       });
   </script>
+  <div class="studio-badge" title="Anything Boes Studio">
+    <span>Anything Boes</span>
+    <img src="./images/favicon.png" alt="Anything Boes Studio Coat of Arms" />
+  </div>
 </body>
 </html>
