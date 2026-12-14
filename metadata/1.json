@@ -1,0 +1,20 @@
+{
+  "name": "Now #1",
+  "description": "Now by iAIProductions ($NOWAI) — A living ERC-721 artifact on Base. Anchored to its Genesis Mood at mint, its visual world regenerates every 24 hours from real-time collective sentiment.",
+  "image": "https://github.io",
+  "attributes": [
+    {
+      "trait_type": "Genesis Mood",
+      "value": "Cautious Optimism"
+    },
+    {
+      "trait_type": "Current 24h Mood",
+      "value": "Reflective Equilibrium"
+    },
+    {
+      "trait_type": "Cycle Day",
+      "display_type": "number",
+      "value": 1
+    }
+  ]
+}
