@@ -1,7 +1,8 @@
 {
   "name": "Now #1",
-  "description": "Now by iAIProductions ($INOW) \u2014 A living ERC-721 artifact on Base. Anchored to its Genesis Mood at mint, its visual world regenerates every 24 hours from real-time collective sentiment.",
-  "image": "https://tsudhonihm.github.io/nowai/images/1.jpg?v=1797355245",
+  "description": "Living artifact on Base (ERC-721) harnessing AI imagination to interpret global mood every 24 hours.",
+  "image": "https://github.io",
+  "animation_url": "https://tsudhonihm.github.io/nowai/",
   "attributes": [
     {
       "trait_type": "Genesis Mood",
