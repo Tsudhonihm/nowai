@@ -196,7 +196,7 @@
         document.title = `$iNOW | ${dynamicTitle}`;
 
         if (data.description) document.getElementById('art-desc').textContent = data.description;
-        if (data.image) document.getElementById('daily-art').src = data.image;
+        document.getElementById('daily-art').src = `./images/1.jpg?t=${Date.now()}`;
       } catch (e) {
         // Keeps the HTML fallback title and mood
       }
