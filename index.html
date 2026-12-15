@@ -8,7 +8,7 @@
 
   <!-- Open Graph / Social Preview -->
   <meta property="og:title" content="$iNOW — Daily Sentiment Snapshot" />
-  <meta property="og:description" content="24-hour sentiment-driven art and minting cycle on Base." />
+  <meta property="og:description" content="Living artifact on Base (ERC-721) harnessing AI imagination to interpret global mood every 24 hours." />
   <meta property="og:url" content="https://tsudhonihm.github.io/nowai/" />
   <meta property="og:image" content="https://tsudhonihm.github.io/nowai/images/1.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -26,36 +26,33 @@
       background-color: #ffffff;
       color: #111111;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      min-height: 100vh;
+      height: 100vh;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 24px;
+      padding: 10px 16px;
       position: relative;
     }
 
-        /* Centered 24h UTC Countdown */
+    /* Borderless 24h UTC Countdown */
     #inow-countdown-box {
       text-align: center;
-      padding: 10px 18px;
-      border: 1px solid #e0e0e0;
-      border-radius: 6px;
-      background: #ffffff;
-      margin-bottom: 24px;
+      margin-bottom: 10px;
     }
 
     #inow-countdown-label {
-      font-size: 0.7rem;
-      letter-spacing: 0.1em;
-      color: #666666;
-      margin-bottom: 4px;
+      font-size: 0.6rem;
+      letter-spacing: 0.12em;
+      color: #777777;
+      margin-bottom: 2px;
     }
 
     #inow-timer {
-      font-size: 1.15rem;
+      font-size: 0.9rem;
       font-weight: 700;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
       font-variant-numeric: tabular-nums;
     }
 
@@ -64,89 +61,95 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      max-width: 720px;
+      max-width: 580px;
       width: 100%;
-      text-align: center;
-    }
-
-
-    /* Centered Daily Artwork */
-    .gallery-stage {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      max-width: 720px;
-      width: 100%;
-      margin-top: 64px;
       text-align: center;
     }
 
     #daily-art {
       max-width: 100%;
-      max-height: 70vh;
+      max-height: 48vh;
       width: auto;
       height: auto;
-      border-radius: 4px;
-      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.08);
-      margin-bottom: 20px;
+      border-radius: 3px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      margin-bottom: 12px;
+    }
+
+    /* Gallery Placard Underneath */
+    .gallery-label {
+      width: 100%;
+      max-width: 460px;
+      text-align: left;
+      border-top: 1px solid #e5e5e5;
+      padding-top: 8px;
     }
 
     #art-title {
-      font-size: 1.05rem;
+      font-size: 0.9rem;
       font-weight: 700;
+      letter-spacing: 0.03em;
+      margin-bottom: 3px;
+    }
+
+    #art-meta {
+      font-size: 0.68rem;
+      color: #666666;
       letter-spacing: 0.04em;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     #art-desc {
-      font-size: 0.85rem;
-      color: #555555;
-      line-height: 1.5;
-      max-width: 540px;
+      font-size: 0.72rem;
+      color: #444444;
+      line-height: 1.4;
     }
 
-    /* Subtle Studio Watermark */
+    /* Lower-Right Studio Logo & Mark */
     .studio-badge {
       position: fixed;
-      bottom: 18px;
-      right: 20px;
+      bottom: 8px;
+      right: 12px;
       display: flex;
       align-items: center;
-      gap: 8px;
-      opacity: 0.35;
+      gap: 6px;
+      opacity: 0.45;
       transition: opacity 0.25s ease;
-      text-decoration: none;
       color: #111111;
-      font-size: 0.68rem;
+      font-size: 0.58rem;
       letter-spacing: 0.12em;
     }
 
     .studio-badge:hover {
-      opacity: 0.85;
+      opacity: 0.9;
     }
 
     .studio-badge img {
-      width: 22px;
-      height: 22px;
+      width: 18px;
+      height: 18px;
     }
   </style>
 </head>
 <body>
 
-  <!-- Upper-Left Countdown -->
+  <!-- Borderless Countdown -->
   <div id="inow-countdown-box">
     <div id="inow-countdown-label">NEXT $iNOW SNAPSHOT IN</div>
     <div id="inow-timer">00:00:00 UTC</div>
   </div>
 
-  <!-- Main Artwork & Metadata -->
+  <!-- Main Artwork & Gallery Placard -->
   <main class="gallery-stage">
     <img id="daily-art" src="./images/1.jpg" alt="$iNOW Daily Sentiment Snapshot" />
-    <h1 id="art-title">$iNOW — DAY 1</h1>
-    <p id="art-desc">Loading daily sentiment metadata...</p>
+
+    <div class="gallery-label">
+      <h1 id="art-title">Now #1</h1>
+      <div id="art-meta">Artist: AI–Human Collaboration · Medium: Pixels · Base (ERC-721) · NFS</div>
+      <p id="art-desc">Living artifact on Base (ERC-721) harnessing AI imagination to interpret global mood every 24 hours.</p>
+    </div>
   </main>
 
-  <!-- Corner Watermark -->
+  <!-- Lower-Right Logo -->
   <div class="studio-badge">
     <span>ANYTHING BOES</span>
     <img src="./images/favicon.png" alt="Anything Boes Coat of Arms" />
@@ -172,13 +175,30 @@
 
     async function loadMetadata() {
       try {
-        const res = await fetch('./metadata/1.json');
+        const res = await fetch(`./metadata/1.json?t=${Date.now()}`);
         if (!res.ok) return;
         const data = await res.json();
-        if (data.name) document.getElementById('art-title').textContent = data.name;
-        if (data.description) document.getElementById('art-desc').textContent = data.description;
+
+        const attrs = data.attributes || [];
+        const moodAttr = attrs.find(a => a.trait_type === 'Current 24h Mood');
+        const dayAttr = attrs.find(a => a.trait_type === 'Cycle Day');
+
+        const baseName = data.name || 'Now #1';
+        const dayPart = dayAttr ? ` — Day ${dayAttr.value}` : '';
+        const moodPart = moodAttr ? ` (${moodAttr.value})` : '';
+
+        const dynamicTitle = `${baseName}${dayPart}${moodPart}`;
+        document.getElementById('art-title').textContent = dynamicTitle;
+        document.title = `$iNOW | ${dynamicTitle}`;
+
+        if (data.description) {
+          document.getElementById('art-desc').textContent = data.description;
+        }
+        if (data.image) {
+          document.getElementById('daily-art').src = data.image;
+        }
       } catch (e) {
-        document.getElementById('art-desc').textContent = '';
+        // Keep fallback values on error
       }
     }
 
