@@ -1,7 +1,7 @@
 {
   "name": "Now #1",
   "description": "Living artifact on Base (ERC-721) harnessing AI imagination to interpret global mood every 24 hours.",
-  "image": "https://tsudhonihm.github.io/nowai/images/1.jpg?v=1797379442",
+  "image": "https://tsudhonihm.github.io/nowai/images/1.jpg?v=1797465603",
   "animation_url": "https://tsudhonihm.github.io/nowai/",
   "attributes": [
     {
@@ -15,7 +15,7 @@
     {
       "trait_type": "Cycle Day",
       "display_type": "number",
-      "value": 4
+      "value": 5
     }
   ]
 }
