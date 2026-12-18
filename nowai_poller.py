@@ -27,7 +27,7 @@ load_env()
 def fetch_collective_pulse():
     headlines = []
     try:
-        hn_url = "https://algolia.com"
+        hn_url = "https://https://algolia.com/api/v1/search?tags=front_page&hitsPerPage=10"
         req = urllib.request.Request(hn_url, headers={"User-Agent": "Mozilla/5.0"})
         with urllib.request.urlopen(req, timeout=15) as resp:
             hits = json.loads(resp.read().decode()).get("hits", [])
@@ -39,7 +39,7 @@ def fetch_collective_pulse():
         print("HN warning:", e)
 
     try:
-        fng_url = "https://alternative.me"
+        fng_url = "https://api.alternative.me/fng/?limit=1"
         req = urllib.request.Request(fng_url, headers={"User-Agent": "Mozilla/5.0"})
         with urllib.request.urlopen(req, timeout=15) as resp:
             fng = json.loads(resp.read().decode())["data"][0]
@@ -66,11 +66,11 @@ def dream_new_world(headlines, genesis_mood="Cautious Optimism"):
         "response_format": {"type": "json_object"}
     }).encode()
 
-    chat_url = "https://openrouter.ai"
+    chat_url = "https://openrouter.ai/api/v1/chat/completions"
     req = urllib.request.Request(
         chat_url,
         data=payload,
-        headers={"Authorization": f"Bearer {or_key}", "Content-Type": "application/json"}
+        headers={"Authorization": f"Bearer {or_key}", "Content-Type": "application/json", "User-Agent": "Mozilla/5.0"}
     )
     with urllib.request.urlopen(req, timeout=30) as resp:
         res = json.loads(resp.read().decode())
@@ -85,11 +85,11 @@ def paint_image(image_prompt, output_path="images/1.jpg"):
         "response_format": "url"
     }).encode()
 
-    img_api_url = "https://openrouter.ai"
+    img_api_url = "https://openrouter.ai/api/v1/images"
     req = urllib.request.Request(
         img_api_url,
         data=payload,
-        headers={"Authorization": f"Bearer {or_key}", "Content-Type": "application/json"}
+        headers={"Authorization": f"Bearer {or_key}", "Content-Type": "application/json", "User-Agent": "Mozilla/5.0"}
     )
     try:
         with urllib.request.urlopen(req, timeout=90) as resp:
