@@ -27,7 +27,7 @@ load_env()
 def fetch_collective_pulse():
     headlines = []
     try:
-        hn_url = "https://https://algolia.com/api/v1/search?tags=front_page&hitsPerPage=10"
+        hn_url = "https://hn.algolia.com/api/v1/search?tags=front_page&hitsPerPage=10"
         req = urllib.request.Request(hn_url, headers={"User-Agent": "Mozilla/5.0"})
         with urllib.request.urlopen(req, timeout=15) as resp:
             hits = json.loads(resp.read().decode()).get("hits", [])
